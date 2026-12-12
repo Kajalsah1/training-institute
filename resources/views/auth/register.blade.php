@@ -3,43 +3,57 @@
 @section('title', 'Register')
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <h2 class="mb-4">Register</h2>
+@php
+    $label = 'block mb-1 text-sm font-medium text-gray-700';
+    $input = 'block w-full rounded-md border bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-500';
+    $error = 'mt-1 text-sm text-red-600';
+@endphp
 
-        <form method="POST" action="{{ route('register.submit') }}">
+<div class="flex items-center justify-center py-8">
+    <div class="w-full max-w-md mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+        <h2 class="text-2xl font-bold text-gray-900 text-center mb-1">Register</h2>
+        <p class="text-sm text-gray-500 text-center mb-6">Create your account to get started.</p>
+
+        <form method="POST" action="{{ route('register.submit') }}" class="space-y-4">
             @csrf
 
-            <div class="mb-3">
-                <label class="form-label">Name</label>
-                <input type="text" name="name" value="{{ old('name') }}"
-                       class="form-control @error('name') is-invalid @enderror">
-                @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            <div>
+                <label for="name" class="{{ $label }}">Name</label>
+                <input type="text" id="name" name="name" value="{{ old('name') }}"
+                       class="{{ $input }} @error('name') border-red-500 @else border-gray-300 @enderror">
+                @error('name') <p class="{{ $error }}">{{ $message }}</p> @enderror
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input type="email" name="email" value="{{ old('email') }}"
-                       class="form-control @error('email') is-invalid @enderror">
-                @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            <div>
+                <label for="email" class="{{ $label }}">Email</label>
+                <input type="email" id="email" name="email" value="{{ old('email') }}"
+                       class="{{ $input }} @error('email') border-red-500 @else border-gray-300 @enderror">
+                @error('email') <p class="{{ $error }}">{{ $message }}</p> @enderror
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input type="password" name="password"
-                       class="form-control @error('password') is-invalid @enderror">
-                @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            <div>
+                <label for="password" class="{{ $label }}">Password</label>
+                <input type="password" id="password" name="password"
+                       class="{{ $input }} @error('password') border-red-500 @else border-gray-300 @enderror">
+                @error('password') <p class="{{ $error }}">{{ $message }}</p> @enderror
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Confirm Password</label>
-                <input type="password" name="password_confirmation" class="form-control">
+            <div>
+                <label for="password_confirmation" class="{{ $label }}">Confirm Password</label>
+                <input type="password" id="password_confirmation" name="password_confirmation"
+                       class="{{ $input }} border-gray-300">
             </div>
 
-            <button type="submit" class="btn btn-success w-100">Register</button>
+            <button type="submit"
+                    class="w-full px-4 py-2 rounded-md bg-blue-600 text-white font-medium hover:bg-blue-700 cursor-pointer">
+                Register
+            </button>
         </form>
 
-        <p class="mt-3 text-center">Already registered? <a href="{{ route('login') }}">Login</a></p>
+        <p class="mt-4 text-center text-sm text-gray-600">
+            Already registered?
+            <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:underline">Login</a>
+        </p>
     </div>
 </div>
 @endsection

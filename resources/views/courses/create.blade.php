@@ -2,8 +2,12 @@
 @section('title', 'Add Course')
 
 @section('content')
-    <h1 class="h3 mb-3">Add Course</h1>
-    <form action="{{ route('courses.store') }}" method="POST">
-        @include('courses._form')
-    </form>
+    <div class="w-full md:max-w-2xl mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-4 md:p-6">
+        <h1 class="text-2xl font-bold text-gray-900 mb-1">Add Course</h1>
+        <p class="text-sm text-gray-500 mb-6">Fill in the details to create a new course.</p>
+
+        <form action="{{ route('courses.store') }}" method="POST">
+            @include('courses._form')
+        </form>
+    </div>
 @endsection
